@@ -9,203 +9,274 @@
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="container nav-content">
-            <div class="brand">
-                <span class="brand-icon">🍽️</span>
+    <!-- PANTALLA DE LOGIN INICIAL (GATE) -->
+    <section id="login-screen" class="login-screen">
+        <div class="login-box">
+            <div class="login-header">
+                <span class="brand-icon" style="font-size: 2.5rem;">🍽️</span>
                 <h1>Cañete<span>Sabor</span></h1>
+                <p>Identifícate para ingresar a la Guía Gastronómica</p>
             </div>
-            <nav>
-                <a href="#dashboard">Dashboard</a>
-                <a href="#platos">Platos Típicos</a>
-                <a href="#restaurantes">Restaurantes</a>
-                <a href="#valoraciones">Opiniones</a>
-            </nav>
-        </div>
-    </header>
 
-    <section class="hero">
-        <div class="container hero-content">
-            <span class="badge">Guía Gastronómica Oficial</span>
-            <h2>Descubre la tradición culinaria del valle de Cañete</h2>
-            <p>Explora nuestros platos emblemáticos, conoce sus ingredientes locales y encuentra los mejores huariques y restaurantes por distrito.</p>
+            <!-- Formulario Iniciar Sesión -->
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="login-username">Usuario</label>
+                    <input type="text" id="login-username" placeholder="Ej. usuario, admin o piloto" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn-primary" id="btn-submit-login">Ingresar al Sistema</button>
+
+                <div class="demo-accounts">
+                    <span>Accesos rápidos de prueba:</span>
+                    <div class="demo-btns">
+                        <button type="button" class="btn-demo" onclick="autocompletarDemo('usuario', 'usuario123')">🧳 Usuario Común</button>
+                        <button type="button" class="btn-demo" onclick="autocompletarDemo('piloto', '123456')">🏢 Restaurante</button>
+                        <button type="button" class="btn-demo" onclick="autocompletarDemo('admin', '123456')">🛡️ Admin</button>
+                    </div>
+                </div>
+
+                <p class="auth-switch">
+                    ¿Eres visitante nuevo? <a href="#" id="ir-a-registro">Crear cuenta de Usuario</a>
+                </p>
+            </form>
+
+            <!-- Formulario Registro Rápido de Usuario Común -->
+            <form id="form-registro" style="display: none;">
+                <div class="form-group">
+                    <label for="reg-nombre">Nombre Completo</label>
+                    <input type="text" id="reg-nombre" placeholder="Ej. María Mendoza" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-username">Nombre de Usuario</label>
+                    <input type="text" id="reg-username" placeholder="Ej. maria2026" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-correo">Correo Electrónico</label>
+                    <input type="email" id="reg-correo" placeholder="maria@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="Crea una contraseña" required>
+                </div>
+                <button type="submit" class="btn-primary" id="btn-submit-registro">Registrarme e Ingresar</button>
+
+                <p class="auth-switch">
+                    ¿Ya tienes usuario? <a href="#" id="ir-a-login">Volver al Login</a>
+                </p>
+            </form>
         </div>
     </section>
 
-    <main class="container">
+    <!-- CONTENIDO PRINCIPAL DE LA APLICACIÓN (OCULTO HASTA INICIAR SESIÓN) -->
+    <div id="app-wrapper" style="display: none;">
 
-        <!-- SECCIÓN DASHBOARD (INDICADORES CALCULADOS DESDE SUPABASE) -->
-        <section id="dashboard" class="section">
-            <div class="section-header">
-                <div>
-                    <h3>Dashboard Gastronómico</h3>
-                    <p>Indicadores calculados en tiempo real desde la base de datos.</p>
+        <header class="navbar">
+            <div class="container nav-content">
+                <div class="brand">
+                    <span class="brand-icon">🍽️</span>
+                    <h1>Cañete<span>Sabor</span></h1>
                 </div>
+                <nav>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#platos">Platos Típicos</a>
+                    <a href="#restaurantes">Restaurantes</a>
+                    <a href="#valoraciones">Opiniones</a>
+                </nav>
+                <div id="auth-controls" class="auth-controls"></div>
             </div>
-            <div class="dashboard-grid">
-                <div class="kpi-card">
-                    <span class="kpi-label">Platos Registrados</span>
-                    <strong class="kpi-value" id="kpi-platos">0</strong>
-                    <span class="kpi-sub">En la carta regional</span>
-                </div>
-                <div class="kpi-card">
-                    <span class="kpi-label">Restaurantes</span>
-                    <strong class="kpi-value" id="kpi-restaurantes">0</strong>
-                    <span class="kpi-sub">Activos en Cañete</span>
-                </div>
-                <div class="kpi-card">
-                    <span class="kpi-label">Calificación Promedio</span>
-                    <strong class="kpi-value" id="kpi-promedio">0.0 ⭐</strong>
-                    <span class="kpi-sub" id="kpi-total-resenas">0 reseñas registradas</span>
-                </div>
-                <div class="kpi-card">
-                    <span class="kpi-label">Precio Promedio</span>
-                    <strong class="kpi-value" id="kpi-precio-promedio">S/ 0.00</strong>
-                    <span class="kpi-sub">Costo referencial por plato</span>
-                </div>
+        </header>
+
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="badge">Guía Gastronómica Oficial</span>
+                <h2>Descubre la tradición culinaria del valle de Cañete</h2>
+                <p>Explora nuestros platos emblemáticos, conoce sus ingredientes locales y encuentra los mejores huariques y restaurantes por distrito.</p>
             </div>
         </section>
 
-        <hr class="divider">
+        <main class="container">
 
-        <!-- SECCIÓN DE PLATOS (BÚSQUEDA, FILTROS Y CRUD COMPLETO) -->
-        <section id="platos" class="section">
-            <div class="section-header">
-                <div>
-                    <h3>Carta Gastronómica</h3>
-                    <p>Busca, filtra por categoría o administra los platos directamente en Supabase.</p>
+            <!-- SECCIÓN DASHBOARD -->
+            <section id="dashboard" class="section">
+                <div class="section-header">
+                    <div>
+                        <h3>Dashboard Gastronómico</h3>
+                        <p>Indicadores calculados en tiempo real desde la base de datos.</p>
+                    </div>
                 </div>
-                <button class="btn-add" id="btn-nuevo-plato">+ Nuevo Plato</button>
-            </div>
-
-            <div class="platos-toolbar">
-                <input type="text" id="buscador-platos" class="search-input" placeholder="🔍 Buscar plato por nombre...">
-                <div class="filter-group" id="filtros-categoria">
-                    <button class="filter-btn active" data-categoria="todas">Todas</button>
+                <div class="dashboard-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Platos Registrados</span>
+                        <strong class="kpi-value" id="kpi-platos">0</strong>
+                        <span class="kpi-sub">En la carta regional</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Restaurantes</span>
+                        <strong class="kpi-value" id="kpi-restaurantes">0</strong>
+                        <span class="kpi-sub">Activos en Cañete</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Calificación Promedio</span>
+                        <strong class="kpi-value" id="kpi-promedio">0.0 ⭐</strong>
+                        <span class="kpi-sub" id="kpi-total-resenas">0 reseñas registradas</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Precio Promedio</span>
+                        <strong class="kpi-value" id="kpi-precio-promedio">S/ 0.00</strong>
+                        <span class="kpi-sub">Costo referencial por plato</span>
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="grid-cards" id="grid-platos"></div>
-        </section>
+            <hr class="divider">
 
-        <hr class="divider">
-
-        <!-- SECCIÓN DE RESTAURANTES -->
-        <section id="restaurantes" class="section">
-            <div class="section-header">
-                <div>
-                    <h3>Restaurantes Recomendados</h3>
-                    <p>Encuentra dónde disfrutar de la mejor sazón cañetana.</p>
-                </div>
-                <select id="filtro-distrito" class="select-input">
-                    <option value="todos">Todos los distritos</option>
-                </select>
-            </div>
-            <div class="grid-cards" id="grid-restaurantes"></div>
-        </section>
-
-        <hr class="divider">
-
-        <!-- SECCIÓN DE VALORACIONES Y FORMULARIO -->
-        <section id="valoraciones" class="section">
-            <div class="section-header">
-                <div>
-                    <h3>Opiniones de Visitantes</h3>
-                    <p>Comparte tu experiencia gastronómica en Cañete.</p>
-                </div>
-            </div>
-
-            <div class="reviews-layout">
-                <div class="card form-card">
-                    <h4>Registrar Nueva Valoración</h4>
-                    <form id="form-valoracion">
-                        <div class="form-group">
-                            <label for="turista-nombres">Tus Nombres</label>
-                            <input type="text" id="turista-nombres" placeholder="Ej. María Mendoza" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="turista-correo">Correo Electrónico</label>
-                            <input type="email" id="turista-correo" placeholder="maria@ejemplo.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="select-restaurante">Restaurante Visitado</label>
-                            <select id="select-restaurante" required></select>
-                        </div>
-                        <div class="form-group">
-                            <label for="puntuacion">Puntuación (1 a 5 estrellas)</label>
-                            <select id="puntuacion" required>
-                                <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
-                                <option value="4">⭐⭐⭐⭐ (4 - Muy bueno)</option>
-                                <option value="3">⭐⭐⭐ (3 - Bueno)</option>
-                                <option value="2">⭐⭐ (2 - Regular)</option>
-                                <option value="1">⭐ (1 - Malo)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="comentario">Tu Comentario</label>
-                            <textarea id="comentario" rows="3" placeholder="¿Qué plato probaste? ¿Qué tal la atención?" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-primary">Publicar Opinión</button>
-                    </form>
+            <!-- SECCIÓN DE PLATOS -->
+            <section id="platos" class="section">
+                <div class="section-header">
+                    <div>
+                        <h3>Carta Gastronómica</h3>
+                        <p id="subtitulo-platos">Explora los platos típicos registrados por los restaurantes de Cañete.</p>
+                    </div>
+                    <button class="btn-add" id="btn-nuevo-plato" style="display: none;">+ Nuevo Plato</button>
                 </div>
 
-                <div class="reviews-list" id="lista-valoraciones"></div>
+                <div class="platos-toolbar">
+                    <input type="text" id="buscador-platos" class="search-input" placeholder="🔍 Buscar plato por nombre...">
+                    <div class="filter-group" id="filtros-categoria">
+                        <button class="filter-btn active" data-categoria="todas">Todas</button>
+                    </div>
+                </div>
+
+                <div class="grid-cards" id="grid-platos"></div>
+            </section>
+
+            <hr class="divider">
+
+            <!-- SECCIÓN DE RESTAURANTES -->
+            <section id="restaurantes" class="section">
+                <div class="section-header">
+                    <div>
+                        <h3>Restaurantes Recomendados</h3>
+                        <p>Encuentra dónde disfrutar de la mejor sazón cañetana.</p>
+                    </div>
+                    <select id="filtro-distrito" class="select-input">
+                        <option value="todos">Todos los distritos</option>
+                    </select>
+                </div>
+                <div class="grid-cards" id="grid-restaurantes"></div>
+            </section>
+
+            <hr class="divider">
+
+            <!-- SECCIÓN DE VALORACIONES -->
+            <section id="valoraciones" class="section">
+                <div class="section-header">
+                    <div>
+                        <h3>Opiniones de Visitantes</h3>
+                        <p>Comparte tu experiencia gastronómica en Cañete.</p>
+                    </div>
+                </div>
+
+                <div class="reviews-layout">
+                    <div class="card form-card">
+                        <h4>Registrar Nueva Valoración</h4>
+
+                        <div id="aviso-login-resena" class="auth-notice" style="display: none;"></div>
+
+                        <form id="form-valoracion">
+                            <div class="form-group">
+                                <label for="turista-nombres">Usuario Reseñador</label>
+                                <input type="text" id="turista-nombres" readonly required>
+                            </div>
+                            <div class="form-group">
+                                <label for="select-restaurante">Restaurante Visitado</label>
+                                <select id="select-restaurante" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="puntuacion">Puntuación (1 a 5 estrellas)</label>
+                                <select id="puntuacion" required>
+                                    <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
+                                    <option value="4">⭐⭐⭐⭐ (4 - Muy bueno)</option>
+                                    <option value="3">⭐⭐⭐ (3 - Bueno)</option>
+                                    <option value="2">⭐⭐ (2 - Regular)</option>
+                                    <option value="1">⭐ (1 - Malo)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="comentario">Tu Comentario</label>
+                                <textarea id="comentario" rows="3" placeholder="¿Qué plato probaste? ¿Qué tal la atención?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Publicar Opinión</button>
+                        </form>
+                    </div>
+
+                    <div class="reviews-list" id="lista-valoraciones"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- MODAL PARA INGREDIENTES DEL PLATO -->
+        <div class="modal-overlay" id="modal-ingredientes">
+            <div class="modal-content">
+                <button class="modal-close" id="cerrar-modal">&times;</button>
+                <span class="modal-badge" id="modal-categoria">Categoría</span>
+                <h3 id="modal-titulo">Nombre del Plato</h3>
+                <p id="modal-descripcion" class="modal-desc"></p>
+                <div class="modal-price" id="modal-precio">S/ 0.00</div>
+                
+                <h4>Ingredientes Referenciales</h4>
+                <ul class="ingredients-list" id="modal-lista-ingredientes"></ul>
             </div>
-        </section>
-
-    </main>
-
-    <!-- MODAL PARA INGREDIENTES DEL PLATO -->
-    <div class="modal-overlay" id="modal-ingredientes">
-        <div class="modal-content">
-            <button class="modal-close" id="cerrar-modal">&times;</button>
-            <span class="modal-badge" id="modal-categoria">Categoría</span>
-            <h3 id="modal-titulo">Nombre del Plato</h3>
-            <p id="modal-descripcion" class="modal-desc"></p>
-            <div class="modal-price" id="modal-precio">S/ 0.00</div>
-            
-            <h4>Ingredientes Referenciales</h4>
-            <ul class="ingredients-list" id="modal-lista-ingredientes"></ul>
         </div>
+
+        <!-- MODAL CRUD: CREAR O EDITAR PLATO -->
+        <div class="modal-overlay" id="modal-plato-crud">
+            <div class="modal-content">
+                <button class="modal-close" id="cerrar-modal-crud">&times;</button>
+                <h3 id="crud-titulo-modal">Registrar Nuevo Plato</h3>
+                <form id="form-plato-crud" style="margin-top: 1rem;">
+                    <input type="hidden" id="crud-plato-id">
+                    <div class="form-group">
+                        <label for="crud-plato-nombre">Nombre del Plato</label>
+                        <input type="text" id="crud-plato-nombre" placeholder="Ej. Arroz con Pato" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="crud-plato-categoria">Categoría</label>
+                        <select id="crud-plato-categoria" required></select>
+                    </div>
+                    <div class="form-group" id="grupo-select-restaurante-crud" style="display: none;">
+                        <label for="crud-plato-restaurante">Restaurante Oferente</label>
+                        <select id="crud-plato-restaurante"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="crud-plato-precio">Precio Referencial (S/)</label>
+                        <input type="number" id="crud-plato-precio" step="0.50" min="1" placeholder="Ej. 25.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="crud-plato-imagen">URL de Imagen (Opcional)</label>
+                        <input type="url" id="crud-plato-imagen" placeholder="https://ejemplo.com/foto.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="crud-plato-descripcion">Descripción</label>
+                        <textarea id="crud-plato-descripcion" rows="3" placeholder="Describe brevemente el platillo..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btn-guardar-plato">Guardar Plato</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <p>Proyecto Cañete Sabor &copy; 2026 - Guía Gastronómica Regional</p>
+            </div>
+        </footer>
+
     </div>
-
-    <!-- MODAL CRUD: CREAR O EDITAR PLATO -->
-    <div class="modal-overlay" id="modal-plato-crud">
-        <div class="modal-content">
-            <button class="modal-close" id="cerrar-modal-crud">&times;</button>
-            <h3 id="crud-titulo-modal">Registrar Nuevo Plato</h3>
-            <form id="form-plato-crud" style="margin-top: 1rem;">
-                <input type="hidden" id="crud-plato-id">
-                <div class="form-group">
-                    <label for="crud-plato-nombre">Nombre del Plato</label>
-                    <input type="text" id="crud-plato-nombre" placeholder="Ej. Arroz con Pato" required>
-                </div>
-                <div class="form-group">
-                    <label for="crud-plato-categoria">Categoría</label>
-                    <select id="crud-plato-categoria" required></select>
-                </div>
-                <div class="form-group">
-                    <label for="crud-plato-precio">Precio Referencial (S/)</label>
-                    <input type="number" id="crud-plato-precio" step="0.50" min="1" placeholder="Ej. 25.00" required>
-                </div>
-                <div class="form-group">
-                    <label for="crud-plato-imagen">URL de Imagen (Opcional)</label>
-                    <input type="url" id="crud-plato-imagen" placeholder="https://ejemplo.com/foto.jpg">
-                </div>
-                <div class="form-group">
-                    <label for="crud-plato-descripcion">Descripción</label>
-                    <textarea id="crud-plato-descripcion" rows="3" placeholder="Describe brevemente el platillo..." required></textarea>
-                </div>
-                <button type="submit" class="btn-primary" id="btn-guardar-plato">Guardar Plato</button>
-            </form>
-        </div>
-    </div>
-
-    <footer>
-        <div class="container">
-            <p>Proyecto Cañete Sabor &copy; 2026 - Guía Gastronómica Regional</p>
-        </div>
-    </footer>
 
     <!-- SDK Oficial de Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
